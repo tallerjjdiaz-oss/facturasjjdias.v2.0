@@ -1,0 +1,8 @@
+Taller J.J Díaz · Facturación — APP YA COMPILADA (no necesita compilar)
+
+1. Descomprime este zip en tu PC.
+2. GitHub > New repository > "uploading an existing file".
+3. Entra en la carpeta descomprimida, selecciona TODO (Ctrl+A) y arrástralo.
+   En la portada del repositorio tiene que verse index.html directamente.
+4. Vercel > Add New > Project > elige el repositorio.
+   Framework Preset: Other. No cambies nada más > Deploy.
