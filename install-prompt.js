@@ -106,3 +106,33 @@
     });
   }
 })();
+
+// Cinemática del logo: también al volver a la app y con las animaciones del sistema desactivadas.
+(function () {
+  var css = document.createElement('style');
+  css.textContent =
+    '#cine{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:9999;cursor:pointer;animation:cineFuera .35s 1.55s ease-in forwards!important}' +
+    '#cine img{width:min(320px,70vw);animation:cineEscribe 1.3s cubic-bezier(.6,0,.3,1) both!important}' +
+    '@keyframes cineEscribe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}' +
+    '@keyframes cineFuera{to{opacity:0}}';
+  document.head.appendChild(css);
+  function cine() {
+    if (document.getElementById('cine')) return;
+    var d = document.createElement('div');
+    d.id = 'cine';
+    d.innerHTML = '<img src="./assets/logo-ink-5Agm318T.png" alt="J.J Díaz">';
+    d.onclick = function () { d.remove(); };
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1900);
+  }
+  // Con movimiento reducido la app se salta su propia animación al cargar.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (document.body) cine(); else addEventListener('DOMContentLoaded', cine);
+  }
+  // Al volver tras más de 30 s fuera (así no salta al hacer una foto rápida).
+  var oculta = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') oculta = Date.now();
+    else if (oculta && Date.now() - oculta > 30000) cine();
+  });
+})();
