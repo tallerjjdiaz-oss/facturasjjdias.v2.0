@@ -136,3 +136,17 @@
     else if (oculta && Date.now() - oculta > 30000) cine();
   });
 })();
+
+// Movimiento suave al cambiar de pestaña (Todas, Facturas, Órdenes...).
+document.addEventListener('click', function (e) {
+  var tab = e.target.closest && e.target.closest('.tabs [role="tab"]');
+  var barra = tab && tab.closest('.toolbar');
+  if (!barra) return;
+  requestAnimationFrame(function () {
+    for (var el = barra.nextElementSibling; el; el = el.nextElementSibling) {
+      if (el.animate) el.animate(
+        [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 250, easing: 'ease-out' });
+    }
+  });
+});
